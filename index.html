@@ -1,0 +1,230 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAMB Creative Ink</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #006400, #228B22);
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: #111;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      color: #00ff88;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #00ff88;
+    }
+    section {
+      display: none;
+      padding: 30px;
+      min-height: 100vh;
+    }
+    #inicio {
+      display: block;
+    }
+    /* Foto de perfil */
+    .perfil {
+      margin-top: 20px;
+    }
+    .perfil img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid #00ff88;
+      box-shadow: 0 0 20px #00ff88;
+    }
+    /* Galeria */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      animation: zoom 0.5s;
+    }
+    @keyframes zoom {
+      from {transform: scale(0.5);}
+      to {transform: scale(1);}
+    }
+    /* Tabela de preços */
+    table {
+      width: 70%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      color: black;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 15px;
+      text-align: center;
+    }
+    table th {
+      background: #111;
+      color: #00ff88;
+    }
+    /* Contato */
+    .contato a {
+      display: block;
+      margin: 10px 0;
+      color: #00ff88;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .contato a:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JAMB Creative Ink</h1>
+    <nav>
+      <a href="#" onclick="showSection('inicio')">Início</a>
+      <a href="#" onclick="showSection('galeria')">Galeria</a>
+      <a href="#" onclick="showSection('precos')">Tabela de Preços</a>
+      <a href="#" onclick="showSection('contato')">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Início -->
+  <section id="inicio">
+    <h2>Bem-vindo ao Estúdio</h2>
+    <div class="perfil">
+      <img src="img/img9.jpeg" alt="Foto de Perfil">
+    </div>
+    <p>Arte na pele, expressão da alma.</p>
+  </section>
+
+  <!-- Galeria -->
+  <section id="galeria">
+    <h2>Galeria de Tatuagens</h2>
+    <div class="gallery">
+      <img src="img/img1.webp" alt="Tatuagem 1" onclick="openModal(this)">
+      <img src="img/img2.webp" alt="Tatuagem 2" onclick="openModal(this)">
+      <img src="img/img3.webp" alt="Tatuagem 3" onclick="openModal(this)">
+      <img src="img/img4.webp" alt="Tatuagem 4" onclick="openModal(this)">
+      <img src="img/img5.webp" alt="Tatuagem 5" onclick="openModal(this)">
+      <img src="img/img6.webp" alt="Tatuagem 6" onclick="openModal(this)">
+      <img src="img/img7.jpeg" alt="Tatuagem 1" onclick="openModal(this)">
+      <img src="img/img8.jpeg" alt="Tatuagem 2" onclick="openModal(this)">
+      <img src="img/img9.jpeg" alt="Tatuagem 3" onclick="openModal(this)">
+      <img src="img/img10.jpeg" alt="Tatuagem 4" onclick="openModal(this)">
+      <img src="img/img11.jpeg" alt="Tatuagem 5" onclick="openModal(this)">
+      <img src="img/img12.jpeg" alt="Tatuagem 6" onclick="openModal(this)">
+      <img src="img/img13.jpeg" alt="Tatuagem 1" onclick="openModal(this)">
+      <img src="img/img14.jpeg" alt="Tatuagem 2" onclick="openModal(this)">
+      <img src="img/img15.jpeg" alt="Tatuagem 3" onclick="openModal(this)">
+      <img src="img/img16.jpeg" alt="Tatuagem 4" onclick="openModal(this)">
+      <img src="img/img17.jpeg" alt="Tatuagem 5" onclick="openModal(this)">
+    </div>
+  </section>
+
+  <!-- Tabela de Preços -->
+  <section id="precos">
+    <h2>Tabela de Preços</h2>
+    <table>
+      <tr>
+        <th>Tamanho (cm²)</th>
+        <th>Preto e Branco</th>
+        <th>Colorida</th>
+      </tr>
+      <tr>
+        <td>Pequena (até 5cm²)</td>
+        <td>R$ 100</td>
+        <td>R$ 160</td>
+      </tr>
+      <tr>
+        <td>Média (7-12cm²)</td>
+        <td>R$ 250</td>
+        <td>R$ 320</td>
+      </tr>
+      <tr>
+        <td>Grande (20cm² ou mais)</td>
+        <td>R$ 500</td>
+        <td>R$ 800</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <h2>Contato</h2>
+    <div class="contato">
+      <a href="https://wa.me/5594992003142" target="_blank">📱 WhatsApp</a>
+      <a href="https://www.instagram.com/kakafontinele?igsh=cWtkMGtwdzQ4NWhz" target="_blank">📷 Instagram</a>
+    </div>
+  </section>
+
+  <!-- Modal para Zoom -->
+  <div class="modal" id="modal" onclick="closeModal()">
+    <img id="modal-img" src="">
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+    function openModal(img) {
+      document.getElementById("modal").style.display = "flex";
+      document.getElementById("modal-img").src = img.src;
+    }
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
+  
